@@ -1,0 +1,1545 @@
+#include <iostream>
+using namespace std;
+
+// Bubble Sort function
+void bubbleSort(int arr[], int size) {
+    // Compare adjacent elements and swap if needed
+    for(int i = 0; i < size; i++)
+        for(int j = 0; j < size-i-1; j++)
+            if(arr[j] > arr[j+1])
+                swap(arr[j], arr[j+1]);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    // Display original array
+    for(int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    // Sort the array
+    bubbleSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+#define MAX(x,y) ((x > y) ? x : y)
+
+// Counting Sort function
+void countSort(int arr[], int size) {
+    // Find maximum element
+    int max = arr[0];
+    for(int i = 0; i < size; i++)
+        max = MAX(max, arr[i]);
+
+    // Create frequency array
+    int temp[max + 1] = {0};
+
+    // Count occurrences of each element
+    for(int i = 0; i < size; i++)
+        temp[arr[i]]++;
+
+    // Reconstruct sorted array
+    int i = 0, j = 0;
+    while(i <= max) {
+        if(temp[i]-- > 0)
+            arr[j++] = i;
+        else
+            i++;
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    countSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Heapify function to maintain max heap property
+void heapify(int arr[], int n, int i) {
+    int largest = i;
+    int left = 2*i + 1;
+    int right = 2*i + 2;
+
+    // Find largest among root, left and right child
+    if(left < n && arr[left] > arr[largest])
+        largest = left;
+
+    if(right < n && arr[right] > arr[largest])
+        largest = right;
+
+    // Swap and recursively heapify if root is not largest
+    if(largest != i) {
+        swap(arr[i], arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+// Heap Sort function
+void heapSort(int arr[], int n) {
+    // Build max heap
+    for(int i = n/2 - 1; i >= 0; i--)
+        heapify(arr, n, i);
+
+    // Extract elements from heap one by one
+    for(int i = n-1; i > 0; i--) {
+        swap(arr[0], arr[i]);
+        heapify(arr, i, 0);
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    heapSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Insertion Sort function
+void insertionSort(int arr[], int size) {
+    int key, j;
+
+    // Traverse the array starting from second element
+    for(int i = 1; i < size; i++) {
+        key = arr[i];
+        j = i - 1;
+
+        // Shift elements greater than key to the right
+        while(j >= 0 && arr[j] > key)
+            arr[j+1] = arr[j--];
+
+        // Insert key at its correct position
+        arr[j+1] = key;
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    // Display original array
+    for(int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    // Sort the array
+    insertionSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Sort array using Bubble Sort
+void sortArray(int arr[], int size) {
+    for(int i = 0; i < size; i++)
+        for(int j = 0; j < size-i-1; j++)
+            if(arr[j] > arr[j+1])
+                swap(arr[j], arr[j+1]);
+}
+
+// Iterative Binary Search function
+int iterativeBinarySearch(int arr[], int size, int key) {
+    int low = 0, high = size-1;
+
+    // Search while the range is valid
+    while(low <= high) {
+        int mid = (low + high) / 2;
+
+        if(arr[mid] == key)
+            return mid;
+
+        // Search left half
+        if(arr[mid] > key)
+            high = mid-1;
+
+        // Search right half
+        if(arr[mid] < key)
+            low = mid+1;
+    }
+
+    return -1;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    int key;
+    cout << "Enter key : ";
+    cin >> key;
+
+    // Sort array before binary search
+    sortArray(arr, n);
+
+    // Perform binary search
+    int index = iterativeBinarySearch(arr, n, key);
+
+    // Display search result
+    if(index == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found on index " << index;
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Iterative Linear Search function
+int iterativeLinearSearch(int arr[], int size, int key) {
+    // Traverse array and compare each element with key
+    for(int i = 0; i < size; i++)
+        if(arr[i] == key)
+            return i;
+
+    return -1;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    int key;
+    cout << "Enter key : ";
+    cin >> key;
+
+    // Perform linear search
+    int index = iterativeLinearSearch(arr, n, key);
+
+    // Display search result
+    if(index == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found on index " << index;
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+#define BUFFER 100
+
+// Merge two sorted subarrays
+void merge(int arr[], int mid, int low, int high) {
+    int temp[BUFFER];
+    int i = low, j = mid+1, k = 0;
+
+    // Compare and merge elements in sorted order
+    while(i <= mid && j <= high)
+        temp[k++] = (arr[i] <= arr[j]) ? arr[i++] : arr[j++];
+
+    // Copy remaining elements
+    while(i <= mid)
+        temp[k++] = arr[i++];
+
+    while(j <= high)
+        temp[k++] = arr[j++];
+
+    // Copy merged elements back to original array
+    for(int i = low, x = 0; i <= high; i++, x++)
+        arr[i] = temp[x];
+}
+
+// Merge Sort function
+void mergeSort(int arr[], int low, int high) {
+    // Base condition
+    if(low >= high)
+        return;
+
+    // Divide array into two halves
+    int mid = (low + high) / 2;
+
+    mergeSort(arr, low, mid);
+    mergeSort(arr, mid+1, high);
+
+    // Merge the sorted halves
+    merge(arr, mid, low, high);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    mergeSort(arr, 0, n-1);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Partition function to place pivot at correct position
+int partition(int arr[], int start, int end) {
+    int pivot = arr[start];
+    int i = start + 1;
+    int j = end;
+
+    // Move elements smaller than pivot to left
+    // and greater elements to right
+    while(i < j) {
+        while(i <= end && arr[i] <= pivot)
+            i++;
+
+        while(j >= start && arr[j] > pivot)
+            j--;
+
+        if(i < j)
+            swap(arr[i], arr[j]);
+    }
+
+    // Place pivot at its correct position
+    swap(arr[start], arr[j]);
+
+    return j;
+}
+
+// Quick Sort function
+void quickSort(int arr[], int start, int end) {
+    if(start >= end)
+        return;
+
+    // Partition the array
+    int partition_index = partition(arr, start, end);
+
+    // Recursively sort left and right subarrays
+    quickSort(arr, start, partition_index - 1);
+    quickSort(arr, partition_index + 1, end);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    quickSort(arr, 0, n - 1);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+#define max(x,y) ((x > y) ? x : y)
+
+// Counting Sort based on digit position
+void countingSort(int arr[], int size, int pos) {
+    int output[size], temp[10] = {0};
+
+    // Count occurrences of each digit
+    for(int i = 0; i < size; i++)
+        temp[(arr[i] / pos) % 10]++;
+
+    // Calculate cumulative count
+    for(int i = 1; i < 10; i++)
+        temp[i] += temp[i-1];
+
+    // Place elements in sorted order
+    for(int i = size-1; i >= 0; i--)
+        output[--temp[(arr[i] / pos) % 10]] = arr[i];
+
+    // Copy output back to original array
+    for(int i = 0; i < size; i++)
+        arr[i] = output[i];
+}
+
+// Radix Sort function
+void radixSort(int arr[], int size) {
+    // Find maximum element
+    int m = arr[0];
+    for(int i = 0; i < size; i++)
+        m = max(m, arr[i]);
+
+    // Sort according to each digit position
+    for(int pos = 1; m/pos > 0; pos *= 10)
+        countingSort(arr, size, pos);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    radixSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Sort array using Bubble Sort
+void sortArray(int arr[], int size) {
+    for(int i = 0; i < size; i++)
+        for(int j = 0; j < size-i-1; j++)
+            if(arr[j] > arr[j+1])
+                swap(arr[j], arr[j+1]);
+}
+
+// Recursive Binary Search function
+int recursiveBinarySearch(int arr[], int key, int low, int high) {
+    // Base condition: Element not found
+    if(low > high)
+        return -1;
+
+    int mid = (low + high) / 2;
+
+    // Check if middle element is the key
+    if(arr[mid] == key)
+        return mid;
+
+    // Search left half
+    if(arr[mid] > key)
+        return recursiveBinarySearch(arr, key, low, mid-1);
+
+    // Search right half
+    return recursiveBinarySearch(arr, key, mid+1, high);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int low = 0, high = n-1;
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    int key;
+    cout << "Enter key : ";
+    cin >> key;
+
+    // Sort array before binary search
+    sortArray(arr, n);
+
+    // Perform recursive binary search
+    int index = recursiveBinarySearch(arr, key, low, high);
+
+    // Display search result
+    if(index == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found on index " << index;
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Recursive Linear Search function
+int recursiveLinearSearch(int arr[], int size, int key) {
+    // Base condition: Array is exhausted
+    if(size <= 0)
+        return -1;
+
+    // Check the last element
+    if(arr[size-1] == key)
+        return size-1;
+
+    // Search remaining elements recursively
+    return recursiveLinearSearch(arr, size-1, key);
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int i = 0; i < n; i++)
+        cin >> arr[i];
+
+    int key;
+    cout << "Enter key : ";
+    cin >> key;
+
+    // Perform recursive linear search
+    int index = recursiveLinearSearch(arr, n, key);
+
+    // Display search result
+    if(index == -1)
+        cout << "Element not found";
+    else
+        cout << "Element found on index " << index;
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Selection Sort function
+void selectionSort(int arr[], int size) {
+    // Find minimum element in each pass
+    for(int i = 0; i < size-1; i++) {
+        int min_index = i;
+
+        // Find index of smallest element
+        for(int j = i+1; j < size; j++)
+            min_index = (arr[min_index] > arr[j]) ? j : min_index;
+
+        // Place minimum element at correct position
+        swap(arr[i], arr[min_index]);
+    }
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    int arr[n];
+
+    // Input array elements
+    for(int &x : arr)
+        cin >> x;
+
+    // Display original array
+    for(int x : arr)
+        cout << x << " ";
+
+    // Sort the array
+    selectionSort(arr, n);
+
+    cout << endl;
+
+    // Display sorted array
+    for(int x : arr)
+        cout << x << " ";
+
+    return 0;
+}
+
+--------------------------------------------------------------
+
+#include<iostream>
+using namespace std;
+
+#define N 4
+#define INF 999999
+
+// Adjacency matrix representing the graph
+int adj[N][N] = {
+    {0, 4, 5, INF},
+    {INF, 0, -2, 6},
+    {INF, INF, 0, 3},
+    {INF, INF, INF, 0}
+};
+
+int dist[N];
+
+void bellmanFord(int start){
+
+    // Initialize all distances to infinity
+    for(int i=0; i<N; i++)
+        dist[i] = INF;
+
+    // Distance from source to itself is 0
+    dist[start] = 0;
+
+    // Relax all edges N-1 times
+    for(int k=1; k<=N-1; k++){
+
+        for(int u=0; u<N; u++){
+            for(int v=0; v<N; v++){
+
+                // Skip if there is no edge
+                if(adj[u][v] == INF)
+                    continue;
+
+                // Update distance if a shorter path is found
+                if(dist[u] != INF &&
+                   dist[u] + adj[u][v] < dist[v]){
+
+                    dist[v] = dist[u] + adj[u][v];
+                }
+            }
+        }
+    }
+
+    // Check for a negative weight cycle
+    for(int u=0; u<N; u++){
+        for(int v=0; v<N; v++){
+
+            if(adj[u][v] == INF)
+                continue;
+
+            if(dist[u] != INF &&
+               dist[u] + adj[u][v] < dist[v]){
+
+                cout << "Negative Weight Cycle Found" << endl;
+                return;
+            }
+        }
+    }
+}
+
+int main(){
+
+    int start = 0;
+
+    // Calculate shortest distances from the source
+    bellmanFord(start);
+
+    // Display shortest distances
+    cout << "Shortest Distances from City "
+         << start << ":" << endl;
+
+    for(int i=0; i<N; i++)
+        cout << dist[i] << " ";
+
+    cout << endl;
+
+    return 0;
+}
+
+#include<iostream>
+using namespace std;
+
+#define BUFFER 100
+
+// Print the optimal parenthesization of matrix multiplication
+void printParenthesis(int bracket[][BUFFER], int i, int j){
+
+    // Base case: Only one matrix remains
+    if(i == j){
+        cout << char('A' + i - 1);
+        return;
+    }
+
+    cout << "(";
+
+    // Print the left and right parts recursively
+    printParenthesis(bracket, i, bracket[i][j]);
+    printParenthesis(bracket, bracket[i][j] + 1, j);
+
+    cout << ")";
+}
+
+int main(){
+
+    int n;
+    cin >> n;
+
+    // Store dimensions of matrices
+    int p[n+1];
+    for(int &x : p)
+        cin >> x;
+
+    // M stores minimum multiplication costs
+    // bracket stores the optimal splitting position
+    int M[BUFFER][BUFFER] = {};
+    int bracket[BUFFER][BUFFER] = {};
+
+    // Multiplication cost of a single matrix is 0
+    for(int i=1; i<=n; i++)
+        M[i][i] = 0;
+
+    // L represents the current chain length
+    for(int L=2; L<=n; L++){
+
+        for(int i=1; i<=n-L+1; i++){
+
+            int j = i + L - 1;
+
+            // Initialize cost to infinity
+            M[i][j] = 999999;
+
+            // Try every possible splitting position
+            for(int k=i; k<j; k++){
+
+                // Calculate cost of splitting at k
+                int cost = M[i][k] + M[k+1][j]
+                         + p[i-1] * p[k] * p[j];
+
+                // Update minimum cost and splitting position
+                if(cost < M[i][j])
+                    M[i][j] = cost, bracket[i][j] = k;
+            }
+        }
+    }
+
+    // Display minimum multiplication cost
+    cout << M[1][n] << endl;
+
+    // Display optimal parenthesization
+    printParenthesis(bracket, 1, n);
+
+    return 0;
+}
+
+#include<iostream>
+using namespace std;
+
+#define N 4
+#define INF 999999
+
+// Adjacency matrix representing the graph
+int adj[N][N] = {
+    {0, 10, 50, 30},
+    {10, 0, 20, 25},
+    {50, 20, 0, 15},
+    {30, 25, 15, 0}
+};
+
+int dist[N][N];
+
+void floydWarshall(){
+
+    // Copy the adjacency matrix into the distance matrix
+    for(int i=0; i<N; i++)
+        for(int j=0; j<N; j++)
+            dist[i][j] = adj[i][j];
+
+    // Consider each vertex as an intermediate vertex
+    for(int k=0; k<N; k++){
+        for(int i=0; i<N; i++){
+            for(int j=0; j<N; j++){
+
+                // Calculate distance through intermediate vertex k
+                int cost = dist[i][k] + dist[k][j];
+
+                // Update if a shorter path is found
+                if(cost < dist[i][j])
+                    dist[i][j] = cost;
+            }
+        }
+    }
+}
+
+int main(){
+
+    // Calculate shortest distances between all pairs of vertices
+    floydWarshall();
+
+    // Display the final distance matrix
+    cout << "Final Distance Matrix:" << endl;
+
+    for(int i=0; i<N; i++){
+        for(int j=0; j<N; j++)
+            cout << dist[i][j] << " ";
+
+        cout << endl;
+    }
+
+    return 0;
+}
+
+#include<iostream>
+using namespace std;
+
+#define N 4
+#define INF 999999
+
+// Adjacency matrix representing the graph
+int adj[N][N] = {
+    {0, 10, 15, 20},
+    {10, 0, 35, 25},
+    {15, 35, 0, 30},
+    {20, 25, 30, 0}
+};
+
+// dp stores minimum cost for each visited-city set and current city
+// path stores the next city in the optimal path
+int dp[1<<N][N];
+int path[1<<N][N];
+
+// Solve TSP using bitmask dynamic programming
+int tsp(int mask, int city, int n, int start){
+
+    // If all cities are visited, return to the starting city
+    if(mask == (1<<n)-1)
+        return adj[city][start];
+
+    // Return already calculated result
+    if(dp[mask][city] != -1)
+        return dp[mask][city];
+
+    int ans = INF;
+
+    // Try visiting every unvisited city
+    for(int next=0; next<n; next++){
+
+        // Skip if the city is already visited
+        if(mask & (1<<next))
+            continue;
+
+        // Mark the next city as visited
+        int newMask = mask | (1<<next);
+
+        // Calculate cost of visiting the next city
+        int cost = adj[city][next] + tsp(newMask, next, n, start);
+
+        // Update minimum cost and best next city
+        if(cost < ans){
+            ans = cost;
+            path[mask][city] = next;
+        }
+    }
+
+    // Store and return the minimum cost
+    return dp[mask][city] = ans;
+}
+
+// Print the optimal TSP path
+void printPath(int mask, int city, int n, int start){
+
+    cout << city << " ";
+
+    // If all cities are visited, return to the start
+    if(mask == (1<<n)-1){
+        cout << start;
+        return;
+    }
+
+    // Get the next city from the stored path
+    int next = path[mask][city];
+
+    // Mark the next city as visited
+    int newMask = mask | (1<<next);
+
+    // Print the remaining path recursively
+    printPath(newMask, next, n, start);
+}
+
+int main(){
+
+    int n = 4;
+    int start = 0;
+
+    // Initialize DP and path arrays
+    for(int mask=0; mask<(1<<n); mask++)
+        for(int city=0; city<n; city++){
+            dp[mask][city] = -1;
+            path[mask][city] = -1;
+        }
+
+    // Start TSP from the starting city
+    int answer = tsp(1<<start, start, n, start);
+
+    // Display minimum travelling cost
+    cout << "Minimum Cost: " << answer << endl;
+
+    // Display the optimal path
+    cout << "Best Path: ";
+    printPath(1<<start, start, n, start);
+    cout << endl;
+
+    return 0;
+}
+
+** 
+Bellman-Ford Algorithm: Single-Source Shortest Path (SSSP) Algorithm.
+
+Floyd-Warshall Algorithm: All-Pairs Shortest Path (APSP) Algorithm.
+**
+
+------------------------------------------------------------
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+// Structure to store item details
+struct Item {
+    int value;
+    int weight;
+};
+
+// Compare items based on value/weight ratio
+bool compare(Item a, Item b) {
+    double r1 = (double)a.value / a.weight;
+    double r2 = (double)b.value / b.weight;
+
+    // Place item with higher ratio first
+    return r1 > r2;
+}
+
+double fractionalKnapsack(int W, vector<Item>& items) {
+
+    // Sort items in descending order of value/weight ratio
+    sort(items.begin(), items.end(), compare);
+
+    double totalValue = 0.0;
+
+    // Traverse all items
+    for (int i = 0; i < items.size(); i++) {
+
+        // Take the complete item if it fits
+        if (items[i].weight <= W) {
+
+            W -= items[i].weight;
+            totalValue += items[i].value;
+        }
+
+        // Otherwise, take only the fraction that fits
+        else {
+
+            totalValue +=
+                ((double)items[i].value / items[i].weight) * W;
+
+            // Knapsack is now full
+            W = 0;
+            break;
+        }
+    }
+
+    // Return the maximum total value
+    return totalValue;
+}
+
+int main() {
+
+    int W = 50;
+
+    // Initialize items with their values and weights
+    vector<Item> items = {
+        {60, 10},
+        {100, 20},
+        {120, 30}
+    };
+
+    // Calculate maximum profit
+    double result = fractionalKnapsack(W, items);
+
+    // Display the result
+    cout << "Maximum Profit: " << result << endl;
+
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+// Structure to store job details
+struct Job {
+    char id;
+    int deadline;
+    int profit;
+};
+
+// Sort jobs in descending order of profit
+bool compare(Job a, Job b) {
+    return a.profit > b.profit;
+}
+
+int main() {
+
+    // Initialize jobs with ID, deadline and profit
+    vector<Job> jobs = {
+        {'A', 2, 100},
+        {'B', 1, 19},
+        {'C', 2, 27},
+        {'D', 1, 25},
+        {'E', 3, 15}
+    };
+
+    // Sort jobs by profit
+    sort(jobs.begin(), jobs.end(), compare);
+
+    // Find the maximum deadline
+    int maxDeadline = 0;
+
+    for (int i = 0; i < jobs.size(); i++) {
+        maxDeadline = max(maxDeadline, jobs[i].deadline);
+    }
+
+    // Initialize all time slots as empty
+    vector<char> slots(maxDeadline, '-');
+
+    int totalProfit = 0;
+    int jobCount = 0;
+
+    // Schedule jobs according to their profit
+    for (int i = 0; i < jobs.size(); i++) {
+
+        // Find the latest available slot before the deadline
+        for (int j = jobs[i].deadline - 1; j >= 0; j--) {
+
+            // Check if the time slot is empty
+            if (slots[j] == '-') {
+
+                // Assign the job to the slot
+                slots[j] = jobs[i].id;
+                totalProfit += jobs[i].profit;
+                jobCount++;
+
+                break;
+            }
+        }
+    }
+
+    // Display scheduled jobs
+    cout << "Scheduled Jobs: ";
+
+    for (int i = 0; i < slots.size(); i++) {
+        if (slots[i] != '-') {
+            cout << slots[i] << " ";
+        }
+    }
+
+    // Display total number of jobs and maximum profit
+    cout << "\nTotal Jobs: " << jobCount;
+    cout << "\nMaximum Profit: " << totalProfit;
+
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+// Structure to store edges
+struct Edge {
+    int u, v, weight;
+};
+
+// Sort edges in ascending order of weight
+bool compare(Edge a, Edge b) {
+    return a.weight < b.weight;
+}
+
+// Disjoint Set Union (DSU)
+vector<int> parent, rankSet;
+
+// Find parent using path compression
+int findParent(int node) {
+
+    // If node is its own parent, return it
+    if (parent[node] == node)
+        return node;
+
+    // Update parent to the root
+    return parent[node] = findParent(parent[node]);
+}
+
+// Merge two sets using union by rank
+void unionSet(int u, int v) {
+
+    u = findParent(u);
+    v = findParent(v);
+
+    // If both nodes belong to the same set
+    if (u == v)
+        return;
+
+    // Attach smaller rank tree to larger rank tree
+    if (rankSet[u] < rankSet[v]) {
+        parent[u] = v;
+    }
+    else if (rankSet[u] > rankSet[v]) {
+        parent[v] = u;
+    }
+    else {
+        parent[v] = u;
+        rankSet[u]++;
+    }
+}
+
+int main() {
+
+    int V = 4;
+    int E = 5;
+
+    // Initialize graph edges
+    vector<Edge> edges = {
+        {0, 1, 10},
+        {0, 2, 6},
+        {0, 3, 5},
+        {1, 3, 15},
+        {2, 3, 4}
+    };
+
+    // Sort edges by ascending weight
+    sort(edges.begin(), edges.end(), compare);
+
+    // Initialize DSU arrays
+    parent.resize(V);
+    rankSet.resize(V, 0);
+
+    // Initially, every vertex is its own parent
+    for (int i = 0; i < V; i++) {
+        parent[i] = i;
+    }
+
+    int totalWeight = 0;
+    int edgeCount = 0;
+
+    // Process edges in increasing order of weight
+    for (int i = 0; i < E; i++) {
+
+        int u = edges[i].u;
+        int v = edges[i].v;
+        int w = edges[i].weight;
+
+        // Add edge only if it does not create a cycle
+        if (findParent(u) != findParent(v)) {
+
+            // Display selected edge
+            cout << u << " - " << v
+                 << " : " << w << endl;
+
+            totalWeight += w;
+
+            // Merge the two sets
+            unionSet(u, v);
+
+            edgeCount++;
+
+            // MST contains exactly V-1 edges
+            if (edgeCount == V - 1)
+                break;
+        }
+    }
+
+    // Display total weight of the Minimum Spanning Tree
+    cout << "Minimum Spanning Tree Weight: "
+         << totalWeight << endl;
+
+    return 0;
+}
+
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+
+    int V = 5;
+
+    // Adjacency matrix representing the graph
+    vector<vector<int>> graph = {
+        {0, 2, 0, 6, 0},
+        {2, 0, 3, 8, 5},
+        {0, 3, 0, 0, 7},
+        {6, 8, 0, 0, 9},
+        {0, 5, 7, 9, 0}
+    };
+
+    // key stores minimum edge weight to connect each vertex
+    vector<int> key(V, 999999);
+
+    // mst tracks vertices already included in MST
+    vector<bool> mst(V, false);
+
+    // parent stores the previous vertex in the MST
+    vector<int> parent(V, -1);
+
+    // Start from vertex 0
+    key[0] = 0;
+
+    // Repeat until all vertices are included in MST
+    for (int count = 0; count < V; count++) {
+
+        int u = -1;
+
+        // Find the unvisited vertex with minimum key value
+        for (int i = 0; i < V; i++) {
+
+            if (!mst[i] && (u == -1 || key[i] < key[u])) {
+                u = i;
+            }
+        }
+
+        // Include selected vertex in MST
+        mst[u] = true;
+
+        // Update keys of adjacent unvisited vertices
+        for (int v = 0; v < V; v++) {
+
+            // Check if a smaller edge weight is available
+            if (graph[u][v] != 0 &&
+                !mst[v] &&
+                graph[u][v] < key[v]) {
+
+                key[v] = graph[u][v];
+                parent[v] = u;
+            }
+        }
+    }
+
+    // Display the Minimum Spanning Tree
+    int totalWeight = 0;
+
+    cout << "Edges in MST:\n";
+
+    for (int i = 1; i < V; i++) {
+
+        // Print parent-child edge and its weight
+        cout << parent[i] << " - " << i
+             << " : " << key[i] << endl;
+
+        totalWeight += key[i];
+    }
+
+    // Display total MST weight
+    cout << "Minimum MST Weight: " << totalWeight;
+
+    return 0;
+}
+
+-----------------------------------------------------------
+
+#include <iostream>
+using namespace std;
+
+int n = 4, m = 3;
+
+// Adjacency matrix representing the graph
+int a[10][10] = {
+    {0,1,1,1},
+    {1,0,1,0},
+    {1,1,0,1},
+    {1,0,1,0}
+};
+
+int color[10];
+
+// Check if assigning color c to vertex v is safe
+bool safe(int v, int c) {
+
+    // Check all adjacent vertices
+    for (int i = 0; i < n; i++)
+        if (a[v][i] && color[i] == c)
+            return false;
+
+    return true;
+}
+
+// Solve graph coloring using backtracking
+bool solve(int v) {
+
+    // All vertices have been colored
+    if (v == n) return true;
+
+    // Try all available colors
+    for (int c = 1; c <= m; c++) {
+
+        // Check if the color can be assigned
+        if (safe(v, c)) {
+
+            color[v] = c;
+
+            // Recursively color the next vertex
+            if (solve(v+1)) return true;
+
+            // Backtrack if the choice fails
+            color[v] = 0;
+        }
+    }
+
+    return false;
+}
+
+int main() {
+
+    // Check if a valid coloring exists
+    if (solve(0)) {
+
+        // Display the color assigned to each vertex
+        for (int i = 0; i < n; i++)
+            cout << "Vertex " << i << ": " << color[i] << endl;
+
+    } else {
+        cout << "No solution";
+    }
+}
+
+#include <iostream>
+using namespace std;
+
+int n = 5;
+
+// Adjacency matrix representing the graph
+int a[10][10] = {
+    {0,1,0,1,0},
+    {1,0,1,1,1},
+    {0,1,0,0,1},
+    {1,1,0,0,1},
+    {0,1,1,1,0}
+};
+
+int path[10];
+
+// Check if vertex v can be added at the current position
+bool safe(int v, int pos) {
+
+    // Check if an edge exists from the previous vertex to v
+    if (!a[path[pos-1]][v]) return false;
+
+    // Check if vertex v is already included in the path
+    for (int i = 0; i < pos; i++)
+        if (path[i] == v) return false;
+
+    return true;
+}
+
+// Find Hamiltonian Cycle using backtracking
+bool solve(int pos) {
+
+    // Check if all vertices are visited and cycle can return to start
+    if (pos == n)
+        return a[path[n-1]][path[0]];
+
+    // Try all vertices except the starting vertex
+    for (int v = 1; v < n; v++) {
+
+        // Check if vertex v can be added
+        if (safe(v, pos)) {
+
+            path[pos] = v;
+
+            // Recursively find the remaining path
+            if (solve(pos+1)) return true;
+
+            // Backtrack if no valid cycle is found
+            path[pos] = -1;
+        }
+    }
+
+    return false;
+}
+
+int main() {
+
+    // Initialize all path positions as unvisited
+    for (int i = 0; i < n; i++)
+        path[i] = -1;
+
+    // Fix the starting vertex as 0
+    path[0] = 0;
+
+    // Check if a Hamiltonian Cycle exists
+    if (solve(1)) {
+
+        // Display the Hamiltonian Cycle
+        for (int i = 0; i < n; i++)
+            cout << path[i] << " -> ";
+
+        // Return to the starting vertex
+        cout << path[0];
+
+    } else {
+        cout << "No Hamiltonian Cycle";
+    }
+}
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int n;
+
+// Check if placing a queen at row r and column c is safe
+bool safe(vector<vector<int>>& a, int r, int c) {
+
+    // Check the same column in previous rows
+    for (int i = 0; i < r; i++)
+        if (a[i][c]) return false;
+
+    // Check upper-left diagonal
+    for (int i=r-1,j=c-1; i>=0 && j>=0; i--,j--)
+        if (a[i][j]) return false;
+
+    // Check upper-right diagonal
+    for (int i=r-1,j=c+1; i>=0 && j<n; i--,j++)
+        if (a[i][j]) return false;
+
+    return true;
+}
+
+// Solve N-Queen problem using backtracking
+bool solve(vector<vector<int>>& a, int r) {
+
+    // All queens have been placed successfully
+    if (r == n) return true;
+
+    // Try placing a queen in every column of the current row
+    for (int c = 0; c < n; c++) {
+
+        // Check if the position is safe
+        if (safe(a,r,c)) {
+
+            // Place the queen
+            a[r][c] = 1;
+
+            // Recursively solve the next row
+            if (solve(a,r+1)) return true;
+
+            // Backtrack if the placement does not lead to a solution
+            a[r][c] = 0;
+        }
+    }
+
+    return false;
+}
+
+int main() {
+
+    // Read the size of the chessboard
+    cin >> n;
+
+    // Initialize an n x n chessboard with 0
+    vector<vector<int>> a(n, vector<int>(n,0));
+
+    // Check if a solution exists
+    if (solve(a,0)) {
+
+        // Display the chessboard (1 represents a queen)
+        for (auto row : a) {
+            for (int x : row)
+                cout << x << " ";
+
+            cout << endl;
+        }
+
+    } else {
+        cout << "No solution";
+    }
+}
+
+-------------------------------------------------------------
